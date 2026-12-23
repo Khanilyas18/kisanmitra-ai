@@ -1,0 +1,13 @@
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\AiAgentApplication.java
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\config\OpenAiProperties.java
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\controller\AiAgentController.java
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\controller\KisanController.java
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\model\AgentAnalysisRequest.java
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\model\AgentAnalysisResponse.java
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\model\KisanAnalysisRequest.java
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\model\KisanAnalysisResponse.java
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\model\KisanMarketContext.java
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\model\MandiProfitEstimate.java
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\model\MandiRate.java
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\service\MandiService.java
+C:\Users\pc\codex-ai-starter\src\main\java\com\example\aiagent\service\OpenAiService.java

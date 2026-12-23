@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KisanMitra AI compares Madhya Pradesh mandi rates and estimated crop profits.">
+    <title>KisanMitra AI | Smart Mandi &amp; Crop Profit Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { leaf: { 50: '#f3faf1', 100: '#e5f4df', 500: '#3f8d42', 600: '#27752e', 700: '#1e5c25' } },
+                    boxShadow: { glow: '0 24px 50px rgba(30, 92, 37, .14)' }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="min-h-screen bg-stone-50 font-sans text-slate-800 antialiased">
+<div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[33rem] bg-[radial-gradient(circle_at_15%_5%,#d9f5cb_0,transparent_34%),radial-gradient(circle_at_85%_10%,#f5e7b4_0,transparent_30%),linear-gradient(180deg,#f6fbf2_0%,#f8faf6_65%,#fafaf9_100%)]"></div>
+
+<header class="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center gap-3" aria-label="KisanMitra AI home">
+        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-leaf-700 text-2xl text-white shadow-lg shadow-leaf-700/20" aria-hidden="true">&#127807;</span>
+        <span>
+            <span class="block text-lg font-extrabold tracking-tight text-slate-900">KisanMitra AI</span>
+            <span class="block text-xs font-medium text-slate-500">Smart Mandi &amp; Crop Profit Agent</span>
+        </span>
+    </a>
+    <span class="hidden rounded-full border border-leaf-100 bg-white/80 px-3 py-1.5 text-xs font-semibold text-leaf-700 sm:block">MP mandi sample data</span>
+</header>
+
+<main class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <section class="grid gap-10 pb-10 pt-6 lg:grid-cols-[1.04fr_.96fr] lg:items-center lg:pt-12">
+        <div>
+            <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-leaf-100 px-3 py-1.5 text-xs font-bold uppercase tracking-[.14em] text-leaf-700">
+                <span class="h-2 w-2 rounded-full bg-leaf-500"></span> Madhya Pradesh farm decisions
+            </p>
+            <h1 class="max-w-3xl text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">Know where your crop earns more.</h1>
+            <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600">Compare mandi rates, travel costs, and estimated net profit before you load the tractor or truck.</p>
+            <div class="mt-7 grid max-w-xl grid-cols-3 gap-3 text-center text-sm">
+                <div class="rounded-2xl border border-white bg-white/80 px-3 py-4 shadow-sm"><strong class="block text-lg text-leaf-700">4</strong><span class="text-slate-500">MP mandis</span></div>
+                <div class="rounded-2xl border border-white bg-white/80 px-3 py-4 shadow-sm"><strong class="block text-lg text-leaf-700">4</strong><span class="text-slate-500">key crops</span></div>
+                <div class="rounded-2xl border border-white bg-white/80 px-3 py-4 shadow-sm"><strong class="block text-lg text-leaf-700">AI</strong><span class="text-slate-500">sell advice</span></div>
+            </div>
+        </div>
+
+        <section class="rounded-3xl border border-white bg-white p-5 shadow-glow sm:p-7" aria-labelledby="form-heading">
+            <div class="mb-6 flex items-start justify-between gap-4">
+                <div>
+                    <h2 id="form-heading" class="text-xl font-extrabold text-slate-900">Check your crop profit</h2>
+                    <p class="mt-1 text-sm text-slate-500">Rates and transport are illustrative sample estimates.</p>
+                </div>
+                <span class="rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-700">Demo-ready</span>
+            </div>
+
+            <form id="kisan-form" class="space-y-4">
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="crop" class="mb-1.5 block text-sm font-bold text-slate-700">Your crop</label>
+                        <select id="crop" name="crop" required class="block w-full rounded-xl border border-slate-200 bg-stone-50 px-3 py-3 text-sm font-medium text-slate-900 outline-none transition focus:border-leaf-500 focus:ring-4 focus:ring-leaf-100">
+                            <option value="Soybean JS 9560">Soybean JS 9560</option>
+                            <option value="Wheat">Wheat</option>
+                            <option value="Chana">Chana</option>
+                            <option value="Garlic">Garlic</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="quantity" class="mb-1.5 block text-sm font-bold text-slate-700">Quantity (quintals)</label>
+                        <input id="quantity" name="quantity" type="number" min="0.01" step="0.01" value="100" required inputmode="decimal" class="block w-full rounded-xl border border-slate-200 bg-stone-50 px-3 py-3 text-sm font-medium text-slate-900 outline-none transition focus:border-leaf-500 focus:ring-4 focus:ring-leaf-100">
+                    </div>
+                </div>
+                <div>
+                    <label for="location" class="mb-1.5 block text-sm font-bold text-slate-700">Your current location</label>
+                    <select id="location" name="location" required class="block w-full rounded-xl border border-slate-200 bg-stone-50 px-3 py-3 text-sm font-medium text-slate-900 outline-none transition focus:border-leaf-500 focus:ring-4 focus:ring-leaf-100">
+                        <option value="Indore">Indore</option>
+                        <option value="Sehore">Sehore</option>
+                        <option value="Kalapipal">Kalapipal</option>
+                        <option value="Dewas">Dewas</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="question" class="mb-1.5 block text-sm font-bold text-slate-700">Ask the advisor <span class="font-normal text-slate-400">(optional)</span></label>
+                    <textarea id="question" name="question" rows="3" maxlength="1000" placeholder="Example: Is the extra distance worth it for my wheat?" class="block w-full resize-y rounded-xl border border-slate-200 bg-stone-50 px-3 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-leaf-500 focus:ring-4 focus:ring-leaf-100"></textarea>
+                </div>
+                <button id="submit-button" type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-leaf-700 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-leaf-700/20 transition hover:bg-leaf-600 focus:outline-none focus:ring-4 focus:ring-leaf-200 disabled:cursor-wait disabled:opacity-70">
+                    <span id="button-label">Compare mandis &amp; get advice</span>
+                    <svg id="button-spinner" class="hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"></path></svg>
+                </button>
+            </form>
+
+            <div class="mt-5 border-t border-slate-100 pt-4">
+                <p class="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Try a quick demo</p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-crop="Wheat" data-quantity="100" data-location="Kalapipal" class="quick-demo rounded-lg bg-leaf-50 px-3 py-2 text-xs font-bold text-leaf-700 transition hover:bg-leaf-100">100q Wheat from Kalapipal</button>
+                    <button type="button" data-crop="Soybean JS 9560" data-quantity="50" data-location="Sehore" class="quick-demo rounded-lg bg-leaf-50 px-3 py-2 text-xs font-bold text-leaf-700 transition hover:bg-leaf-100">50q Soybean from Sehore</button>
+                </div>
+            </div>
+            <p id="form-error" class="mt-4 hidden rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700" role="alert"></p>
+        </section>
+    </section>
+
+    <section id="results" class="hidden scroll-mt-6" aria-live="polite" aria-labelledby="results-heading">
+        <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+                <p class="text-sm font-bold uppercase tracking-[.13em] text-leaf-700">Your profit comparison</p>
+                <h2 id="results-heading" class="mt-1 text-2xl font-extrabold text-slate-950">Best option for this load</h2>
+            </div>
+            <p id="result-meta" class="text-sm text-slate-500"></p>
+        </div>
+
+        <div class="grid gap-5 lg:grid-cols-[1.05fr_.95fr]">
+            <article class="overflow-hidden rounded-3xl bg-leaf-700 p-6 text-white shadow-glow sm:p-7">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <p class="text-sm font-bold uppercase tracking-[.15em] text-leaf-100">Best Mandi to Sell</p>
+                        <h3 id="winner-mandi" class="mt-2 text-4xl font-black"></h3>
+                    </div>
+                    <span class="rounded-2xl bg-white/15 p-3 text-2xl" aria-hidden="true">&#127942;</span>
+                </div>
+                <p id="winner-route" class="mt-4 text-sm text-leaf-100"></p>
+                <div class="mt-7 grid grid-cols-2 gap-3 border-t border-white/20 pt-5">
+                    <div><p class="text-xs font-bold uppercase tracking-wide text-leaf-100">Net profit</p><p id="winner-net" class="mt-1 text-2xl font-black"></p></div>
+                    <div><p class="text-xs font-bold uppercase tracking-wide text-leaf-100">Mandi rate</p><p id="winner-rate" class="mt-1 text-2xl font-black"></p></div>
+                </div>
+            </article>
+
+            <article class="rounded-3xl border border-amber-100 bg-amber-50 p-6 sm:p-7" aria-labelledby="advisor-heading">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="grid h-10 w-10 place-items-center rounded-xl bg-amber-200 text-xl" aria-hidden="true">&#10024;</span>
+                        <div><h3 id="advisor-heading" class="font-extrabold text-slate-900">KisanMitra AI Advisor</h3><p id="advisor-source" class="text-xs font-medium text-amber-800"></p></div>
+                    </div>
+                    <span id="advisor-decision" class="rounded-full bg-leaf-700 px-3 py-1.5 text-xs font-black tracking-wide text-white"></span>
+                </div>
+                <p id="advisor-summary" class="mt-5 leading-6 text-slate-700"></p>
+                <ul id="advisor-actions" class="mt-4 space-y-2 text-sm leading-5 text-slate-700"></ul>
+            </article>
+        </div>
+
+        <article class="mt-5 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm" aria-labelledby="table-heading">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-4 sm:px-6">
+                <div><h3 id="table-heading" class="font-extrabold text-slate-900">All mandi estimates</h3><p class="text-xs text-slate-500">Sorted by estimated net profit after transport.</p></div>
+                <span class="text-xs text-slate-500">Amounts in INR</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-[720px] w-full text-left text-sm">
+                    <thead class="bg-stone-50 text-xs font-bold uppercase tracking-wide text-slate-500"><tr><th class="px-5 py-3 sm:px-6">Mandi / route</th><th class="px-4 py-3 text-right">Rate</th><th class="px-4 py-3 text-right">Gross</th><th class="px-4 py-3 text-right">Transport</th><th class="px-5 py-3 text-right sm:px-6">Net profit</th></tr></thead>
+                    <tbody id="comparison-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </article>
+        <p class="mt-4 text-xs leading-5 text-slate-500">Important: This tool uses static sample mandi rates and route estimates, not a live market feed. Confirm the auction price, grade, deductions, and transport quote before selling.</p>
+    </section>
+</main>
+
+<script>
+    const form = document.querySelector('#kisan-form');
+    const crop = document.querySelector('#crop');
+    const quantity = document.querySelector('#quantity');
+    const locationSelect = document.querySelector('#location');
+    const question = document.querySelector('#question');
+    const submitButton = document.querySelector('#submit-button');
+    const buttonLabel = document.querySelector('#button-label');
+    const spinner = document.querySelector('#button-spinner');
+    const errorBox = document.querySelector('#form-error');
+    const results = document.querySelector('#results');
+    const formatter = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        showError('');
+        setLoading(true);
+        try {
+            const response = await fetch('/api/kisan/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    crop: crop.value,
+                    quantityQuintals: Number(quantity.value),
+                    location: locationSelect.value,
+                    question: question.value.trim()
+                })
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(data.reason || data.message || 'Could not compare mandi estimates. Please try again.');
+            renderResults(data);
+        } catch (error) {
+            showError(error instanceof Error ? error.message : 'Something went wrong. Please try again.');
+        } finally {
+            setLoading(false);
+        }
+    });
+
+    document.querySelectorAll('.quick-demo').forEach((button) => {
+        button.addEventListener('click', () => {
+            crop.value = button.dataset.crop;
+            quantity.value = button.dataset.quantity;
+            locationSelect.value = button.dataset.location;
+            question.value = '';
+            form.requestSubmit();
+        });
+    });
+
+    function renderResults(data) {
+        const best = data.bestMandi;
+        const mandis = Array.isArray(data.mandis) ? data.mandis : [];
+        if (!best || mandis.length === 0) throw new Error('The mandi comparison was incomplete. Please try again.');
+        document.querySelector('#result-meta').textContent = `${formatQuantity(data.quantityQuintals)} q of ${data.crop} from ${data.location}`;
+        document.querySelector('#winner-mandi').textContent = best.mandi;
+        document.querySelector('#winner-route').textContent = `${best.distanceKm} km away · estimated transport ${money(best.transportCost)}`;
+        document.querySelector('#winner-net').textContent = money(best.netProfit);
+        document.querySelector('#winner-rate').textContent = `${money(best.ratePerQuintal)}/q`;
+
+        const advisor = data.advisor || {};
+        const analysis = advisor.analysis || {};
+        const decision = String(analysis.recommendation || (advisor.status === 'fallback' ? 'CHECK' : 'SELL')).toUpperCase();
+        document.querySelector('#advisor-source').textContent = advisor.source === 'demo' ? 'Structured demo advice' : advisor.source === 'openai' ? 'Live AI advice' : 'Advisor fallback';
+        document.querySelector('#advisor-decision').textContent = decision;
+        document.querySelector('#advisor-summary').textContent = analysis.summary || 'Use the mandi comparison above and confirm the current auction rate before dispatch.';
+        const actions = Array.isArray(analysis.recommendations) ? analysis.recommendations : [];
+        const actionList = document.querySelector('#advisor-actions');
+        actionList.replaceChildren();
+        actions.slice(0, 3).forEach((action) => {
+            const item = document.createElement('li');
+            item.className = 'flex gap-2';
+            const marker = document.createElement('span');
+            marker.className = 'mt-1 text-leaf-700';
+            marker.textContent = '✓';
+            const text = document.createElement('span');
+            text.textContent = String(action);
+            item.append(marker, text);
+            actionList.append(item);
+        });
+
+        const body = document.querySelector('#comparison-body');
+        body.replaceChildren();
+        mandis.forEach((mandi, index) => {
+            const row = document.createElement('tr');
+            row.className = index === 0 ? 'bg-leaf-50/70' : 'bg-white';
+            const cells = [
+                { value: mandi.mandi, detail: `${mandi.distanceKm} km · ${money(mandi.transportCostPerQuintal)}/q transport`, align: 'left' },
+                { value: `${money(mandi.ratePerQuintal)}/q`, align: 'right' },
+                { value: money(mandi.grossRevenue), align: 'right' },
+                { value: money(mandi.transportCost), align: 'right' },
+                { value: money(mandi.netProfit), align: 'right', strong: true }
+            ];
+            cells.forEach((cell, cellIndex) => {
+                const td = document.createElement('td');
+                td.className = `${cellIndex === 0 ? 'px-5 sm:px-6' : 'px-4'} py-4 ${cell.align === 'right' ? 'text-right' : ''} ${cell.strong ? 'px-5 font-extrabold text-leaf-700 sm:px-6' : 'font-medium text-slate-700'}`;
+                const primary = document.createElement('div');
+                primary.textContent = cell.value;
+                if (cellIndex === 0) primary.className = 'font-extrabold text-slate-900';
+                td.append(primary);
+                if (cell.detail) {
+                    const detail = document.createElement('div');
+                    detail.className = 'mt-1 text-xs font-normal text-slate-500';
+                    detail.textContent = cell.detail;
+                    td.append(detail);
+                }
+                row.append(td);
+            });
+            body.append(row);
+        });
+        results.classList.remove('hidden');
+        results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function money(value) {
+        const amount = Number(value);
+        return Number.isFinite(amount) ? formatter.format(amount) : '—';
+    }
+
+    function formatQuantity(value) {
+        const amount = Number(value);
+        return Number.isFinite(amount) ? new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(amount) : '—';
+    }
+
+    function setLoading(loading) {
+        submitButton.disabled = loading;
+        buttonLabel.textContent = loading ? 'Calculating your best mandi...' : 'Compare mandis & get advice';
+        spinner.classList.toggle('hidden', !loading);
+    }
+
+    function showError(message) {
+        errorBox.textContent = message;
+        errorBox.classList.toggle('hidden', !message);
+    }
+</script>
+</body>
+</html>

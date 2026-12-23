@@ -1,0 +1,6 @@
+com\example\aiagent\model\AgentAnalysisRequest.class
+com\example\aiagent\AiAgentApplication.class
+com\example\aiagent\service\OpenAiService.class
+com\example\aiagent\model\AgentAnalysisResponse.class
+com\example\aiagent\controller\AiAgentController.class
+com\example\aiagent\config\OpenAiProperties.class
